@@ -1,0 +1,25 @@
+name: CI/CD Build Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 소스코드 체크아웃
+      uses: actions/checkout@v3
+
+    - name: Docker Compose로 전체 컨테이너 빌드 및 확인
+      run: |
+        docker-compose up --build -d
+        sleep 10
+        docker ps
+
+    - name: 백엔드 컨테이너 헬스 체크
+      run: |
+        curl --fail http://localhost:5000/ || exit 1

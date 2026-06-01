@@ -1,0 +1,14 @@
+FROM node:18-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+# Vite 개발 서버 실행 명령 (vite.config.js 설정에 따라 3000번 포트로 뜸)
+CMD ["npm", "run", "dev"]
